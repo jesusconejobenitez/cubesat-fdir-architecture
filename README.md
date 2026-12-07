@@ -1,0 +1,1 @@
+Use 'docker compose up --build' to view the console output of the different components of the system executing all of the checks (CRC32, Heartbeats...) described in the project document.
