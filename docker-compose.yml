@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  csw_obc:
+    build: ./csw_obc
+    container_name: csw_obc
+    volumes:
+      - uart_bus:/dev/uart
+
+  aocs_primary:
+    build: ./aocs_primary
+    container_name: aocs_primary
+    depends_on:
+      - csw_obc
+    volumes:
+      - uart_bus:/dev/uart
+
+  aocs_redundant:
+    build: ./aocs_redundant
+    container_name: aocs_redundant
+    depends_on:
+      - csw_obc
+    volumes:
+      - uart_bus:/dev/uart
+
+volumes:
+  uart_bus:
